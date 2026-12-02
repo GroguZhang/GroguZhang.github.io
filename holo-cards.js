@@ -19,21 +19,7 @@
     }
   });
 
-  // 2. Sport filter pills
-  const filterBar = document.getElementById('filterBar');
-  const slots = Array.from(document.querySelectorAll('.card-slot'));
-  filterBar?.addEventListener('click', (e) => {
-    const btn = e.target.closest('.filter-pill');
-    if (!btn) return;
-    filterBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    const sport = btn.dataset.filter;
-    slots.forEach((slot) => {
-      slot.classList.toggle('hidden', sport !== 'all' && slot.dataset.sport !== sport);
-    });
-  });
-
-  // 3. Restrained 3D Tilt & Modal
+  // 2. Restrained 3D Tilt & Modal with Checklist Spec
   const modal = document.getElementById('cardModal');
   const modalStage = document.getElementById('modalCardStage');
   const modalPlayer = document.getElementById('modalPlayer');
@@ -70,6 +56,20 @@
       modalSet.textContent = slot.dataset.set || '';
       modalType.textContent = slot.dataset.type || '';
       modalStory.textContent = slot.dataset.story || '';
+      const checklistEl = document.getElementById('modalChecklist');
+      if (checklistEl) {
+        const grade = slot.querySelector('.slab-grade')?.textContent?.trim() || 'Raw';
+        const label = slot.querySelector('.slab-label-title')?.textContent?.trim() || '';
+        const rows = [
+          ['Year / Set', slot.dataset.set || '-'],
+          ['Player', (slot.dataset.player || '-').split('·')[0].trim()],
+          ['Parallel / Insert', slot.dataset.type || label || '-'],
+          ['Grade / Serial', grade],
+        ];
+        checklistEl.innerHTML = rows
+          .map(([k, v]) => `<div class="checklist-item"><dt>${k}</dt><dd>${v}</dd></div>`)
+          .join('');
+      }
       modalStage.innerHTML = '';
       const clone = slot.querySelector('.holo-perspective').cloneNode(true);
       modalStage.appendChild(clone);
