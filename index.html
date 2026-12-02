@@ -3,318 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GroguZhang · 球星卡爱好者 &amp; AI 折腾玩家</title>
+  <title>GroguZhang · 音乐学博士 · AI 创作者 · 球星卡藏家</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-bg"></div>
-  <div class="grid-overlay"></div>
-
   <header class="navbar">
     <div class="nav-inner">
       <a href="#" class="brand"><span class="brand-dot"></span>GroguZhang</a>
       <nav class="nav-links">
-        <a href="#vault">数字卡柜</a>
+        <a href="#vault">私人藏卡</a>
         <a href="#works">代表作</a>
-        <a href="#philosophy">工程理念</a>
+        <a href="#philosophy">创作手记</a>
+        <button class="nav-btn" id="focusPlayerBtn" type="button">聆听室</button>
         <a href="https://github.com/GroguZhang" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="theme-toggle" id="themeToggle" type="button">夜间书房</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero -->
+    <!-- Overture -->
     <section class="hero">
-      <div class="hero-badge">Collector · Builder · AI Explorer</div>
-      <h1>收藏热爱，<br />也创造工具。</h1>
+      <div class="hero-eyebrow">Overture · Musicologist · Builder · Collector</div>
+      <h1>在音律与结构之间，<br />造一点有温度的工具。</h1>
       <p class="hero-bio">
-        我是 <strong>GroguZhang</strong>，一名球星卡收藏爱好者，也是 AI 时代的探索者。<br />
-        迷恋球星卡背后凝固的赛场瞬间与工艺美学，也享受用 AI 把脑海里的奇思妙想变成现实。在这里，技术隐于幕后，只为让每一次收藏、每一张卡片的光影，都多一份独一无二的乐趣。
+        我是 <strong>GroguZhang</strong>，一名音乐学博士，也是 AI 时代的独立创作者与球星卡藏家。<br />
+        音乐学训练让我习惯追问作品的<strong>结构、留白与分寸感</strong>；而写代码与造 Agent，则是把这份审美带进日常——做自己真正用得上的资产终端，也珍藏方寸卡面上的光影瞬间。
       </p>
       <div class="hero-actions">
-        <a href="#vault" class="btn btn-primary">✦ 赏析 3D 全息卡柜</a>
-        <a href="https://github.com/GroguZhang/CardValue" target="_blank" rel="noopener" class="btn btn-ghost">浏览 CardValue 源码 ↗</a>
+        <a href="#vault" class="btn btn-primary">赏析私人藏卡</a>
+        <a href="#works" class="btn btn-ghost">浏览开源代表作</a>
       </div>
     </section>
 
-    <!-- 3D Holo / Prizm Vault -->
+    <!-- I. Curated Card Archive -->
     <section id="vault" class="section">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">The Private Vault · 3D Holo Showcase</div>
-          <h2 class="section-title">镇馆之宝数字展柜</h2>
+          <div class="section-eyebrow">Movement I · Curated Archive</div>
+          <h2 class="section-title">私人藏卡</h2>
         </div>
         <p class="section-desc">
-          移动鼠标（或手指触控）体验 3D 卡砖倾角与 Prizm / Platinum / Sapphire 全息折射光效，点击任意卡砖可放大把玩。
+          统一以博物馆卡纸比例装裱。移动鼠标体验 3D 倾角与丝绸金属光泽，点击任意卡面可放大品鉴。
         </p>
       </div>
 
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-pill active" data-filter="all" type="button">全部 (9)</button>
+        <button class="filter-pill" data-filter="basketball" type="button">篮球</button>
+        <button class="filter-pill" data-filter="tennis" type="button">网球</button>
+        <button class="filter-pill" data-filter="soccer" type="button">足球</button>
+      </div>
+
       <div class="vault-grid">
-        <!-- 1. 文班亚马 Sky Write 签字 PSA 9 (C位) -->
-        <div class="card-slot"
+        <!-- 1. 文班亚马 Sky Write 签字 PSA 9 -->
+        <div class="card-slot" data-sport="basketball"
              data-player="Victor Wembanyama · 维克托·文班亚马"
              data-set="2025-26 Topps Chrome Basketball"
              data-type="Sky Write Signatures On-Card Auto · PSA 9"
              data-story="2025-26 Topps Chrome 天空书写系列卡面亲笔直签。云海构图与流畅蓝墨相映，PSA 9 认证封存，记录新生代门面的凌云之势。">
-          <div class="holo-perspective">
-            <div class="holo-card" data-foil="prizm">
-              <div class="slab-inner">
-                <div class="slab-label">
-                  <span class="slab-label-title">SKY WRITE SIGNATURES · AUTO</span>
-                  <span class="slab-grade">PSA 9</span>
-                </div>
-                <div class="card-art-wrap">
-                  <img src="assets/cards/wemby_auto.jpg" alt="Victor Wembanyama Sky Write Auto PSA 9" loading="lazy" />
-                  <div class="card-shine"></div>
-                  <div class="card-glare"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <div class="card-meta-player">Victor Wembanyama (文班亚马)</div>
-            <div class="card-meta-set">2025-26 Topps Chrome · Sky Write Auto PSA 9</div>
-          </div>
+          <div class="holo-perspective"><div class="holo-card"><div class="slab-inner">
+            <div class="slab-label"><span class="slab-label-title">SKY WRITE SIGNATURES · AUTO</span><span class="slab-grade">PSA 9</span></div>
+            <div class="card-art-wrap"><img src="assets/cards/wemby_auto.jpg" alt="Victor Wembanyama Sky Write Auto PSA 9" loading="lazy" /><div class="card-shine"></div><div class="card-glare"></div></div>
+          </div></div></div>
+          <div class="card-meta"><div class="card-meta-player">Victor Wembanyama (文班亚马)</div><div class="card-meta-set">2025-26 Topps Chrome · Sky Write Auto PSA 9</div></div>
         </div>
 
         <!-- 2. C罗 1/1 -->
-        <div class="card-slot"
+        <div class="card-slot" data-sport="soccer"
              data-player="Cristiano Ronaldo · 克里斯蒂亚诺·罗纳尔多"
              data-set="2022-23 Panini Immaculate Collection Soccer"
              data-type="Excellence Autographs · Platinum 1/1 (#EA-CR7)"
-             data-story="2022-23 Panini Immaculate 极品系列湖水蓝 OFO，尤文图斯版本。温润通透的湖水蓝底色与左侧竖排花体 One of One 钢印相得益彰，底部为 C罗原厂认证蓝墨亲笔签字。">
-          <div class="holo-perspective">
-            <div class="holo-card" data-foil="platinum">
-              <div class="slab-inner">
-                <div class="slab-label">
-                  <span class="slab-label-title">IMMACULATE · EA-CR7</span>
-                  <span class="slab-grade">1 OF 1 · AUTO</span>
-                </div>
-                <div class="card-art-wrap">
-                  <img src="assets/cards/ronaldo.jpg" alt="Cristiano Ronaldo 1/1" loading="lazy" />
-                  <div class="card-shine"></div>
-                  <div class="card-glare"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <div class="card-meta-player">Cristiano Ronaldo (C罗)</div>
-            <div class="card-meta-set">2022-23 Immaculate · Platinum 1/1 Auto</div>
-          </div>
+             data-story="2022-23 Panini Immaculate 极品系列湖水蓝 One of One，尤文图斯版本。温润通透的底色与左侧竖排花体钢印相得益彰。">
+          <div class="holo-perspective"><div class="holo-card"><div class="slab-inner">
+            <div class="slab-label"><span class="slab-label-title">IMMACULATE · EA-CR7</span><span class="slab-grade">1 OF 1 · AUTO</span></div>
+            <div class="card-art-wrap"><img src="assets/cards/ronaldo.jpg" alt="Cristiano Ronaldo Platinum 1/1 Auto" loading="lazy" /><div class="card-shine"></div><div class="card-glare"></div></div>
+          </div></div></div>
+          <div class="card-meta"><div class="card-meta-player">Cristiano Ronaldo (C罗)</div><div class="card-meta-set">2022-23 Immaculate · Platinum 1/1 Auto</div></div>
         </div>
 
-        <!-- 3. 文班亚马 PSA 10 -->
-        <div class="card-slot"
+        <!-- 3. 文班亚马 Prizm RC PSA 10 -->
+        <div class="card-slot" data-sport="basketball"
              data-player="Victor Wembanyama · 维克托·文班亚马"
              data-set="2023-24 Panini Prizm Basketball"
-             data-type="Rookie Card #136 · PSA 10 GEM MINT"
-             data-story="2023-24 赛季最具代表性的新秀旗舰正代卡。经 PSA 10 Gem Mint 满分认证，现代篮球卡收藏体系中的经典基准之作。">
-          <div class="holo-perspective">
-            <div class="holo-card" data-foil="prizm">
-              <div class="slab-inner">
-                <div class="slab-label">
-                  <span class="slab-label-title">2023-24 PRIZM RC #136</span>
-                  <span class="slab-grade">PSA 10</span>
-                </div>
-                <div class="card-art-wrap">
-                  <img src="assets/cards/wembanyama.jpg" alt="Victor Wembanyama PSA 10" loading="lazy" />
-                  <div class="card-shine"></div>
-                  <div class="card-glare"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <div class="card-meta-player">Victor Wembanyama (文班亚马)</div>
-            <div class="card-meta-set">2023-24 Prizm #136 · PSA 10 Gem Mint</div>
-          </div>
+             data-type="Base RC #136 · PSA 10 Gem Mint"
+             data-story="2023-24 Panini Prizm 新秀基准卡 #136，PSA 10 满分品相。干净利落的几何框线，最经典的新秀年份纪念。">
+          <div class="holo-perspective"><div class="holo-card"><div class="slab-inner">
+            <div class="slab-label"><span class="slab-label-title">2023-24 PRIZM RC #136</span><span class="slab-grade">PSA 10</span></div>
+            <div class="card-art-wrap"><img src="assets/cards/wembanyama.jpg" alt="Victor Wembanyama Prizm RC PSA 10" loading="lazy" /><div class="card-shine"></div><div class="card-glare"></div></div>
+          </div></div></div>
+          <div class="card-meta"><div class="card-meta-player">Victor Wembanyama (文班亚马)</div><div class="card-meta-set">2023-24 Prizm #136 · PSA 10 Gem Mint</div></div>
         </div>
 
-        <!-- 4. 安德烈耶娃 / 姆博科 双签 19/25 -->
-        <div class="card-slot"
-             data-player="Mirra Andreeva / Victoria Mboko"
+        <!-- 4. 安德烈娃 / 姆博科 双签 -->
+        <div class="card-slot" data-sport="tennis"
+             data-player="Mirra Andreeva &amp; Victoria Mboko"
              data-set="2026 Topps Royalty Tennis"
-             data-type="Dual Autographs · 19/25"
-             data-story="2026 Topps Royalty 网球皇家系列双人亲笔签字，限量 19/25。网坛新生代双星同框落笔，横版构图典雅舒展。">
-          <div class="holo-perspective">
-            <div class="holo-card" data-foil="platinum">
-              <div class="slab-inner">
-                <div class="slab-label">
-                  <span class="slab-label-title">ROYALTY TENNIS · DUAL AUTO</span>
-                  <span class="slab-grade">19 / 25</span>
-                </div>
-                <div class="card-art-wrap">
-                  <img src="assets/cards/andreeva_dual.jpg" alt="Andreeva Mboko Dual Auto 19/25" loading="lazy" />
-                  <div class="card-shine"></div>
-                  <div class="card-glare"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <div class="card-meta-player">Andreeva / Mboko (双签)</div>
-            <div class="card-meta-set">2026 Topps Royalty · Dual Auto 19/25</div>
-          </div>
+             data-type="Dual Autograph · 19/25"
+             data-story="2026 Topps Royalty 皇家系列横版双人亲笔签字，限量 19/25。留白考究的横向构图，记录女子网坛新生代的双星时刻。">
+          <div class="holo-perspective"><div class="holo-card"><div class="slab-inner">
+            <div class="slab-label"><span class="slab-label-title">ROYALTY TENNIS · DUAL AUTO</span><span class="slab-grade">19 / 25</span></div>
+            <div class="card-art-wrap"><img src="assets/cards/andreeva_dual.jpg" alt="Andreeva Mboko Dual Auto 19/25" loading="lazy" /><div class="card-shine"></div><div class="card-glare"></div></div>
+          </div></div></div>
+          <div class="card-meta"><div class="card-meta-player">Andreeva / Mboko (双签)</div><div class="card-meta-set">2026 Topps Royalty · Dual Auto 19/25</div></div>
         </div>
 
         <!-- 5. 库里 蓝折 /150 -->
-        <div class="card-slot"
+        <div class="card-slot" data-sport="basketball"
              data-player="Stephen Curry · 斯蒂芬·库里"
              data-set="2025-26 Topps Chrome Update Basketball"
              data-type="Moment in Time · True Blue Refractor (061/150)"
-             data-story="Topps 重返 NBA 授权后的 Chrome Update 系列 Moment in Time 特卡，True Blue 真蓝折射限量 150 编，蓝金配色与勇士王朝底色浑然一体。">
-          <div class="holo-perspective">
-            <div class="holo-card" data-foil="sapphire">
-              <div class="slab-inner">
-                <div class="slab-label">
-                  <span class="slab-label-title">TOPPS CHROME UPDATE</span>
-                  <span class="slab-grade">061 / 150</span>
-                </div>
-                <div class="card-art-wrap">
-                  <img src="assets/cards/curry.jpg" alt="Stephen Curry True Blue" loading="lazy" />
-                  <div class="card-shine"></div>
-                  <div class="card-glare"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <div class="card-meta-player">Stephen Curry (斯蒂芬·库里)</div>
-            <div class="card-meta-set">2025-26 Topps Chrome · True Blue /150</div>
-          </div>
+             data-story="Topps 重返 NBA 授权后的 Chrome Update 系列 Moment in Time 特卡，True Blue 真蓝折射限量 150 编。">
+          <div class="holo-perspective"><div class="holo-card"><div class="slab-inner">
+            <div class="slab-label"><span class="slab-label-title">TOPPS CHROME UPDATE</span><span class="slab-grade">061 / 150</span></div>
+            <div class="card-art-wrap"><img src="assets/cards/curry.jpg" alt="Stephen Curry True Blue" loading="lazy" /><div class="card-shine"></div><div class="card-glare"></div></div>
+          </div></div></div>
+          <div class="card-meta"><div class="card-meta-player">Stephen Curry (斯蒂芬·库里)</div><div class="card-meta-set">2025-26 Topps Chrome · True Blue /150</div></div>
         </div>
 
         <!-- 6. 约维奇 黑几何签字 08/10 -->
-        <div class="card-slot"
+        <div class="card-slot" data-sport="tennis"
              data-player="Iva Jovic · 伊娃·约维奇"
              data-set="2026 Topps Chrome Tennis"
              data-type="Black Geometric Refractor Auto · 08/10"
-             data-story="2026 Topps Chrome Tennis 黑几何折射亲笔签字，全球仅限量 10 编。深邃黑框与几何暗纹交织，冷冽而富有现代金属张力。">
-          <div class="holo-perspective">
-            <div class="holo-card" data-foil="platinum">
-              <div class="slab-inner">
-                <div class="slab-label">
-                  <span class="slab-label-title">BLACK GEOMETRIC AUTO</span>
-                  <span class="slab-grade">08 / 10</span>
-                </div>
-                <div class="card-art-wrap">
-                  <img src="assets/cards/jovic.jpg" alt="Iva Jovic Black Geometric Auto 08/10" loading="lazy" />
-                  <div class="card-shine"></div>
-                  <div class="card-glare"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <div class="card-meta-player">Iva Jovic (伊娃·约维奇)</div>
-            <div class="card-meta-set">2026 Topps Chrome · Black Geo Auto /10</div>
-          </div>
+             data-story="2026 Topps Chrome Tennis 黑几何折射亲笔签字，全球仅限量 10 编。深邃黑框与几何暗纹交织，冷冽而富有现代张力。">
+          <div class="holo-perspective"><div class="holo-card"><div class="slab-inner">
+            <div class="slab-label"><span class="slab-label-title">BLACK GEOMETRIC AUTO</span><span class="slab-grade">08 / 10</span></div>
+            <div class="card-art-wrap"><img src="assets/cards/jovic.jpg" alt="Iva Jovic Black Geometric Auto 08/10" loading="lazy" /><div class="card-shine"></div><div class="card-glare"></div></div>
+          </div></div></div>
+          <div class="card-meta"><div class="card-meta-player">Iva Jovic (伊娃·约维奇)</div><div class="card-meta-set">2026 Topps Chrome · Black Geo Auto /10</div></div>
         </div>
 
         <!-- 7. 贾巴尔 All Kings SSP -->
-        <div class="card-slot"
+        <div class="card-slot" data-sport="basketball"
              data-player="Kareem Abdul-Jabbar · 卡里姆·阿卜杜尔-贾巴尔"
              data-set="2026-27 Topps Flagship Basketball"
              data-type="All Kings · SSP Case Hit"
              data-story="Topps Flagship 整箱级超稀有特卡 All Kings。以扑克王牌致敬历史传奇天勾贾巴尔，金色浮雕纹理极具辨识度。">
-          <div class="holo-perspective">
-            <div class="holo-card" data-foil="gold">
-              <div class="slab-inner">
-                <div class="slab-label">
-                  <span class="slab-label-title">TOPPS FLAGSHIP · ALL KINGS</span>
-                  <span class="slab-grade">SSP CASE HIT</span>
-                </div>
-                <div class="card-art-wrap">
-                  <img src="assets/cards/kareem.jpg" alt="Kareem Abdul-Jabbar All Kings" loading="lazy" />
-                  <div class="card-shine"></div>
-                  <div class="card-glare"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <div class="card-meta-player">Kareem Abdul-Jabbar (贾巴尔)</div>
-            <div class="card-meta-set">2026-27 Topps · All Kings SSP Case Hit</div>
-          </div>
+          <div class="holo-perspective"><div class="holo-card"><div class="slab-inner">
+            <div class="slab-label"><span class="slab-label-title">TOPPS FLAGSHIP · ALL KINGS</span><span class="slab-grade">SSP CASE HIT</span></div>
+            <div class="card-art-wrap"><img src="assets/cards/kareem.jpg" alt="Kareem Abdul-Jabbar All Kings" loading="lazy" /><div class="card-shine"></div><div class="card-glare"></div></div>
+          </div></div></div>
+          <div class="card-meta"><div class="card-meta-player">Kareem Abdul-Jabbar (贾巴尔)</div><div class="card-meta-set">2026-27 Topps · All Kings SSP Case Hit</div></div>
         </div>
 
         <!-- 8. 郑钦文 蓝宝石金折 09/50 -->
-        <div class="card-slot"
+        <div class="card-slot" data-sport="tennis"
              data-player="Qinwen Zheng · 郑钦文"
              data-set="2024 Topps Chrome Sapphire Tennis"
              data-type="Gold Sapphire Refractor (09/50)"
              data-story="2024 巴黎奥运夺金年份 Topps Chrome Sapphire 蓝宝石系列金折，限量 09/50。碎冰折射工艺定格中国网球的历史性时刻。">
-          <div class="holo-perspective">
-            <div class="holo-card" data-foil="gold">
-              <div class="slab-inner">
-                <div class="slab-label">
-                  <span class="slab-label-title">CHROME SAPPHIRE TENNIS</span>
-                  <span class="slab-grade">GOLD 09/50</span>
-                </div>
-                <div class="card-art-wrap">
-                  <img src="assets/cards/zheng.jpg" alt="Qinwen Zheng Gold 09/50" loading="lazy" />
-                  <div class="card-shine"></div>
-                  <div class="card-glare"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <div class="card-meta-player">Qinwen Zheng (郑钦文)</div>
-            <div class="card-meta-set">2024 Chrome Sapphire · Gold 09/50</div>
-          </div>
+          <div class="holo-perspective"><div class="holo-card"><div class="slab-inner">
+            <div class="slab-label"><span class="slab-label-title">CHROME SAPPHIRE TENNIS</span><span class="slab-grade">GOLD 09/50</span></div>
+            <div class="card-art-wrap"><img src="assets/cards/zheng.jpg" alt="Qinwen Zheng Gold 09/50" loading="lazy" /><div class="card-shine"></div><div class="card-glare"></div></div>
+          </div></div></div>
+          <div class="card-meta"><div class="card-meta-player">Qinwen Zheng (郑钦文)</div><div class="card-meta-set">2024 Chrome Sapphire · Gold 09/50</div></div>
         </div>
 
         <!-- 9. 库珀·弗拉格 Base Refractor RC -->
-        <div class="card-slot"
+        <div class="card-slot" data-sport="basketball"
              data-player="Cooper Flagg · 库珀·弗拉格"
              data-set="2025-26 Topps Chrome Basketball"
              data-type="Base Refractor RC"
              data-story="2025-26 赛季状元热门新秀银折。没有繁复堆砌，仅以经典的银彩虹折射呈现最纯粹的 Topps Chrome 质感。">
-          <div class="holo-perspective">
-            <div class="holo-card" data-foil="prizm">
-              <div class="slab-inner">
-                <div class="slab-label">
-                  <span class="slab-label-title">TOPPS CHROME · RC</span>
-                  <span class="slab-grade">REFRACTOR</span>
-                </div>
-                <div class="card-art-wrap">
-                  <img src="assets/cards/flagg.jpg" alt="Cooper Flagg Refractor RC" loading="lazy" />
-                  <div class="card-shine"></div>
-                  <div class="card-glare"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card-meta">
-            <div class="card-meta-player">Cooper Flagg (库珀·弗拉格)</div>
-            <div class="card-meta-set">2025-26 Topps Chrome · Base Refractor RC</div>
-          </div>
+          <div class="holo-perspective"><div class="holo-card"><div class="slab-inner">
+            <div class="slab-label"><span class="slab-label-title">TOPPS CHROME · RC</span><span class="slab-grade">REFRACTOR</span></div>
+            <div class="card-art-wrap"><img src="assets/cards/flagg.jpg" alt="Cooper Flagg Refractor RC" loading="lazy" /><div class="card-shine"></div><div class="card-glare"></div></div>
+          </div></div></div>
+          <div class="card-meta"><div class="card-meta-player">Cooper Flagg (库珀·弗拉格)</div><div class="card-meta-set">2025-26 Topps Chrome · Base Refractor RC</div></div>
         </div>
       </div>
     </section>
 
-    <!-- Selected Works -->
+    <!-- II. Selected Works -->
     <section id="works" class="section">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">Selected Engineering Works</div>
+          <div class="section-eyebrow">Movement II · Selected Works</div>
           <h2 class="section-title">开源代表作</h2>
         </div>
-        <p class="section-desc">从个人真实需求出发，用工程化与 AI 协作构建的完整产品。</p>
+        <p class="section-desc">从真实需求出发，用工程化与 AI 协作构建的 3 套作品。</p>
       </div>
 
       <div class="bento-grid">
         <article class="bento-card featured">
           <div>
-            <div class="project-tag">★ Flagship Full-Stack Platform</div>
+            <div class="project-tag">01 · Flagship Full-Stack Platform</div>
             <h3 class="project-title">CardValue — 球星卡全栈数字资产与智能分析平台</h3>
             <p class="project-desc">
-              一套为重度藏家打造的量化级资产管理终端：包含 Checklist v3.5 真值锚定、拒绝跨版别中位数污染的「六维严格同款定价引擎」、二级市场 4 线程并发捡漏雷达（含 AI Gatekeeper 降级重算）、OpenCV + DeepSeek 四维品相预评级实验室，以及「值不值得送评」ROI 经济账测算。
+              为重度藏家打造的量化级资产管理终端：包含 Checklist v3.5 真值锚定、拒绝跨版别中位数污染的「六维严格同款定价引擎」、二级市场 4 线程并发捡漏雷达、OpenCV + DeepSeek 四维品相预评级实验室，以及「值不值得送评」ROI 排行榜。
             </p>
             <div class="tech-pills">
               <span class="pill">FastAPI</span>
@@ -322,7 +202,6 @@
               <span class="pill">SQLite</span>
               <span class="pill">DeepSeek Vision</span>
               <span class="pill">Docker</span>
-              <span class="pill">Tampermonkey</span>
             </div>
           </div>
           <a href="https://github.com/GroguZhang/CardValue" target="_blank" rel="noopener" class="project-link">
@@ -332,39 +211,75 @@
 
         <article class="bento-card">
           <div>
-            <div class="project-tag">Monorepo Portfolio</div>
-            <h3 class="project-title">ai-workbench — AI 协作工程与效率工具集</h3>
+            <div class="project-tag">02 · Computer Vision &amp; Grading</div>
+            <h3 class="project-title">Card Grading Lab — 开源居中度测量与评级引擎</h3>
             <p class="project-desc">
-              汇聚多个 AI-Native 垂直工具：包括精确拆解汽车金融隐藏费率的《车贷 IRR 验谎仪》、RAG 驱动的《1939 黄河大合唱计算音乐学智能体》、体脂趋势 AI 教练与自动化运维脚本。
+              用 OpenCV 透视矫正与亚像素边缘检测测量卡片四边居中度，结合四层评分模型（缺陷 → 区域 → 子项 → 总评）与 DeepSeek 视觉信号，输出可审计的中文预评级报告。
             </p>
             <div class="tech-pills">
               <span class="pill">Python</span>
-              <span class="pill">RAG</span>
-              <span class="pill">Streamlit</span>
-              <span class="pill">GitHub Actions CI</span>
+              <span class="pill">OpenCV</span>
+              <span class="pill">Web Demo</span>
+            </div>
+          </div>
+          <a href="https://github.com/GroguZhang/card-grading-lab" target="_blank" rel="noopener" class="project-link">
+            探索 Card Grading Lab →
+          </a>
+        </article>
+
+        <article class="bento-card">
+          <div>
+            <div class="project-tag">03 · Craft &amp; Utilities</div>
+            <h3 class="project-title">ai-workbench — 日常效率与可视化工具集</h3>
+            <p class="project-desc">
+              汇聚一系列轻量、好玩的现代小工具：音频频谱可视化、车贷 IRR 双情景验谎仪、体脂趋势 AI 教练，以及面向个人工作流的自动化脚本。
+            </p>
+            <div class="tech-pills">
+              <span class="pill">Web Audio</span>
+              <span class="pill">Python</span>
+              <span class="pill">GitHub Actions</span>
             </div>
           </div>
           <a href="https://github.com/GroguZhang/ai-workbench" target="_blank" rel="noopener" class="project-link">
             探索 ai-workbench →
           </a>
         </article>
+      </div>
+    </section>
 
-        <article class="bento-card" id="philosophy">
-          <div>
-            <div class="project-tag">Hobby &amp; Craft</div>
-            <h3 class="project-title">用 AI 放大热爱的乐趣</h3>
-            <p class="project-desc">
-              不追求宏大的商业叙事，只做自己真正用得上、觉得好玩的工具。从球星卡估价、AI 预评到日常算账小助手，把一个个脑洞变成能每天把玩的作品。
-            </p>
-            <div class="tech-pills">
-              <span class="pill">Hobby First</span>
-              <span class="pill">Vibe Coding</span>
-              <span class="pill">Just for Fun</span>
-            </div>
-          </div>
-          <a href="https://github.com/GroguZhang" target="_blank" rel="noopener" class="project-link">
-            访问 GitHub 主页 →
-          </a>
+    <!-- III. Notes & Philosophy -->
+    <section id="philosophy" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Movement III · Liner Notes</div>
+          <h2 class="section-title">创作手记</h2>
+        </div>
+        <p class="section-desc">音乐学训练、AI 造物与收藏之间的一些共通之处。</p>
+      </div>
+
+      <div class="notes-grid">
+        <article class="note-card">
+          <div class="note-num">01.</div>
+          <h3 class="note-title">结构感与留白</h3>
+          <p class="note-body">
+            读乐谱时，休止符往往比音符更重要。做工具、排页面也是如此——克制掉多余的装饰与噪音，只留下真正承载情绪与信息的部分。
+          </p>
+        </article>
+
+        <article class="note-card">
+          <div class="note-num">02.</div>
+          <h3 class="note-title">让技术隐于幕后</h3>
+          <p class="note-body">
+            不追求宏大的商业叙事，也不堆砌炫技名词。无论是六维定价还是预评级，技术只是幕后的调音师，台前留给热爱的事物本身。
+          </p>
+        </article>
+
+        <article class="note-card">
+          <div class="note-num">03.</div>
+          <h3 class="note-title">方寸之间的仪式感</h3>
+          <p class="note-body">
+            一张球星卡和一张黑胶唱片很像：它们都把某一个不可复制的瞬间凝固下来，等待多年后在灯下重新打开、细细端详。
+          </p>
         </article>
       </div>
     </section>
@@ -372,9 +287,26 @@
 
   <footer>
     <div class="container">
-      © 2026 GroguZhang · Built with precision, passion, and Prizm optics.
+      © 2026 GroguZhang · Musicology, Craft &amp; Curated Cards.
     </div>
   </footer>
+
+  <!-- Listening Room Mini Vinyl Player -->
+  <aside class="player-dock" id="playerDock" aria-label="聆听室播放器">
+    <div class="player-row">
+      <div class="vinyl-disc" id="vinylDisc"></div>
+      <div class="player-info">
+        <div class="player-title" id="playerTitle">加载曲目中...</div>
+        <div class="player-composer" id="playerComposer"></div>
+      </div>
+      <div class="player-controls">
+        <button class="player-btn play-btn" id="playPauseBtn" type="button" aria-label="播放或暂停">▶</button>
+        <button class="player-btn" id="collapsePlayerBtn" type="button" aria-label="收起或展开">▾</button>
+      </div>
+    </div>
+    <div class="player-note" id="playerNote"></div>
+    <audio id="audioEl" preload="metadata"></audio>
+  </aside>
 
   <!-- Card Inspection Modal -->
   <div class="modal-backdrop" id="cardModal">
@@ -390,6 +322,7 @@
     </div>
   </div>
 
+  <script src="playlist.js"></script>
   <script src="holo-cards.js"></script>
 </body>
 </html>
