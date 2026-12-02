@@ -155,11 +155,13 @@ body {
 }
 
 .hero-bio {
-  max-width: 680px;
+  max-width: 640px;
   color: var(--text-muted);
   font-size: 1.05rem;
-  line-height: 1.85;
+  line-height: 1.95;
   margin-bottom: 2.2rem;
+  text-align: justify;
+  text-justify: inter-ideograph;
 }
 
 .hero-bio strong {
