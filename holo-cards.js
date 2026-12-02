@@ -82,28 +82,51 @@
     if (e.target === modal) modal.classList.remove('open');
   });
 
-  // 4. Listening Room Mini Vinyl Player
+  // 4. Listening Room Mini Vinyl Player (Multi-track + Progress)
   const playlist = window.LISTENING_PLAYLIST || [];
-  const track = playlist[0];
+  let currentIdx = 0;
   const audio = document.getElementById('audioEl');
   const disc = document.getElementById('vinylDisc');
   const playBtn = document.getElementById('playPauseBtn');
+  const prevBtn = document.getElementById('prevTrackBtn');
+  const nextBtn = document.getElementById('nextTrackBtn');
+  const progress = document.getElementById('playerProgress');
+  const timeEl = document.getElementById('playerTime');
   const dock = document.getElementById('playerDock');
   const collapseBtn = document.getElementById('collapsePlayerBtn');
 
-  if (track) {
-    document.getElementById('playerTitle').textContent = track.title;
-    document.getElementById('playerComposer').textContent = track.composer;
-    document.getElementById('playerNote').textContent = track.note;
-    if (audio && track.src) audio.src = track.src;
-  }
-
   let isPlaying = false;
+  const fmt = (sec) => {
+    if (!Number.isFinite(sec)) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  };
+
   const setPlayingUI = (playing) => {
     isPlaying = playing;
     disc?.classList.toggle('playing', playing);
     if (playBtn) playBtn.textContent = playing ? '❚❚' : '▶';
   };
+
+  const loadTrack = (idx, autoPlay = false) => {
+    if (!playlist.length) return;
+    currentIdx = (idx + playlist.length) % playlist.length;
+    const t = playlist[currentIdx];
+    document.getElementById('playerTitle').textContent = `${currentIdx + 1}/${playlist.length} · ${t.title}`;
+    document.getElementById('playerComposer').textContent = t.composer;
+    document.getElementById('playerNote').textContent = t.note;
+    if (audio) {
+      audio.src = t.src;
+      if (progress) progress.value = 0;
+      if (timeEl) timeEl.textContent = '0:00 / 0:00';
+      if (autoPlay) {
+        audio.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
+      }
+    }
+  };
+
+  loadTrack(0, false);
 
   playBtn?.addEventListener('click', async () => {
     if (!audio) return;
@@ -115,10 +138,22 @@
         await audio.play();
         setPlayingUI(true);
       } catch {
-        // 若尚未放入本地 MP3 文件，仍提示用户路径位置
-        document.getElementById('playerNote').textContent =
-          '提示：请将音频文件放入 assets/audio/new_world_largo.mp3 即可直接播放。';
+        setPlayingUI(false);
       }
+    }
+  });
+
+  prevBtn?.addEventListener('click', () => loadTrack(currentIdx - 1, true));
+  nextBtn?.addEventListener('click', () => loadTrack(currentIdx + 1, true));
+  audio?.addEventListener('ended', () => loadTrack(currentIdx + 1, true));
+  audio?.addEventListener('timeupdate', () => {
+    if (!audio.duration) return;
+    if (progress) progress.value = (audio.currentTime / audio.duration) * 100;
+    if (timeEl) timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+  });
+  progress?.addEventListener('input', () => {
+    if (audio && audio.duration) {
+      audio.currentTime = (progress.value / 100) * audio.duration;
     }
   });
 

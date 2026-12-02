@@ -301,9 +301,15 @@
         <div class="player-composer" id="playerComposer"></div>
       </div>
       <div class="player-controls">
+        <button class="player-btn" id="prevTrackBtn" type="button" aria-label="上一首">‹</button>
         <button class="player-btn play-btn" id="playPauseBtn" type="button" aria-label="播放或暂停">▶</button>
+        <button class="player-btn" id="nextTrackBtn" type="button" aria-label="下一首">›</button>
         <button class="player-btn" id="collapsePlayerBtn" type="button" aria-label="收起或展开">▾</button>
       </div>
+    </div>
+    <div class="player-progress-wrap">
+      <input type="range" id="playerProgress" class="player-progress" min="0" max="100" value="0" aria-label="播放进度" />
+      <span class="player-time" id="playerTime">0:00 / 0:00</span>
     </div>
     <div class="player-note" id="playerNote"></div>
     <audio id="audioEl" preload="metadata"></audio>
