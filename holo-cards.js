@@ -19,15 +19,77 @@
     }
   });
 
-  // 2. Restrained 3D Tilt & Modal with Checklist Spec
+  // 2. Sport Filter + Restrained 3D Tilt & Modal with Checklist Spec & Prev/Next
   const modal = document.getElementById('cardModal');
   const modalStage = document.getElementById('modalCardStage');
   const modalPlayer = document.getElementById('modalPlayer');
   const modalSet = document.getElementById('modalSet');
   const modalType = document.getElementById('modalType');
   const modalStory = document.getElementById('modalStory');
+  const modalCounter = document.getElementById('modalCounter');
+  const allSlots = Array.from(document.querySelectorAll('.card-slot'));
+  let activeSlotIdx = 0;
 
-  document.querySelectorAll('.holo-card').forEach((card) => {
+  const getVisibleSlots = () => allSlots.filter((s) => !s.classList.contains('hidden'));
+
+  const openModalForSlot = (slot) => {
+    if (!slot || !modal) return;
+    const visible = getVisibleSlots();
+    activeSlotIdx = Math.max(0, visible.indexOf(slot));
+    modalPlayer.textContent = slot.dataset.player || '';
+    modalSet.textContent = slot.dataset.set || '';
+    modalType.textContent = slot.dataset.type || '';
+    modalStory.textContent = slot.dataset.story || '';
+    if (modalCounter) modalCounter.textContent = `${activeSlotIdx + 1} / ${visible.length}`;
+    const checklistEl = document.getElementById('modalChecklist');
+    if (checklistEl) {
+      const grade = slot.querySelector('.slab-grade')?.textContent?.trim() || 'Raw';
+      const label = slot.querySelector('.slab-label-title')?.textContent?.trim() || '';
+      const rows = [
+        ['Year / Set', slot.dataset.set || '-'],
+        ['Player', (slot.dataset.player || '-').split('·')[0].trim()],
+        ['Parallel / Insert', slot.dataset.type || label || '-'],
+        ['Grade / Serial', grade],
+      ];
+      checklistEl.innerHTML = rows
+        .map(([k, v]) => `<div class="checklist-item"><dt>${k}</dt><dd>${v}</dd></div>`)
+        .join('');
+    }
+    modalStage.innerHTML = '';
+    const clone = slot.querySelector('.holo-perspective').cloneNode(true);
+    modalStage.appendChild(clone);
+    modal.classList.add('open');
+  };
+
+  const stepModal = (delta) => {
+    const visible = getVisibleSlots();
+    if (!visible.length) return;
+    const nextIdx = (activeSlotIdx + delta + visible.length) % visible.length;
+    openModalForSlot(visible[nextIdx]);
+  };
+
+  document.querySelectorAll('.filter-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter || 'all';
+      document.querySelectorAll('.filter-pill').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      allSlots.forEach((slot) => {
+        const match = filter === 'all' || slot.dataset.sport === filter;
+        slot.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  allSlots.forEach((slot) => {
+    const card = slot.querySelector('.holo-card');
+    if (!card) return;
+    const labelTitle = slot.querySelector('.slab-label-title');
+    if (labelTitle && !labelTitle.title) {
+      labelTitle.title = labelTitle.textContent?.trim() || '';
+    }
     card.addEventListener('pointermove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -49,37 +111,20 @@
       card.style.setProperty('--card-opacity', '0');
     });
 
-    card.addEventListener('click', () => {
-      const slot = card.closest('.card-slot');
-      if (!slot || !modal) return;
-      modalPlayer.textContent = slot.dataset.player || '';
-      modalSet.textContent = slot.dataset.set || '';
-      modalType.textContent = slot.dataset.type || '';
-      modalStory.textContent = slot.dataset.story || '';
-      const checklistEl = document.getElementById('modalChecklist');
-      if (checklistEl) {
-        const grade = slot.querySelector('.slab-grade')?.textContent?.trim() || 'Raw';
-        const label = slot.querySelector('.slab-label-title')?.textContent?.trim() || '';
-        const rows = [
-          ['Year / Set', slot.dataset.set || '-'],
-          ['Player', (slot.dataset.player || '-').split('·')[0].trim()],
-          ['Parallel / Insert', slot.dataset.type || label || '-'],
-          ['Grade / Serial', grade],
-        ];
-        checklistEl.innerHTML = rows
-          .map(([k, v]) => `<div class="checklist-item"><dt>${k}</dt><dd>${v}</dd></div>`)
-          .join('');
-      }
-      modalStage.innerHTML = '';
-      const clone = slot.querySelector('.holo-perspective').cloneNode(true);
-      modalStage.appendChild(clone);
-      modal.classList.add('open');
-    });
+    card.addEventListener('click', () => openModalForSlot(slot));
   });
 
+  document.getElementById('modalPrev')?.addEventListener('click', () => stepModal(-1));
+  document.getElementById('modalNext')?.addEventListener('click', () => stepModal(1));
   document.getElementById('modalClose')?.addEventListener('click', () => modal?.classList.remove('open'));
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) modal.classList.remove('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!modal?.classList.contains('open')) return;
+    if (e.key === 'Escape') modal.classList.remove('open');
+    if (e.key === 'ArrowLeft') stepModal(-1);
+    if (e.key === 'ArrowRight') stepModal(1);
   });
 
   // 4. Listening Room Mini Vinyl Player (Multi-track + Progress)
